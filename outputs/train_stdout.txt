@@ -1,0 +1,45 @@
+  "accuracy": 0.754,
+  "precision": 0.4581,
+  "recall": 0.6161,
+  "f1": 0.5255,
+  "specificity": 0.7932,
+  "threshold": 0.5
+ },
+ "logistic_regression": {
+  "roc_auc": 0.7435,
+  "pr_auc": 0.4971,
+  "ks": 0.3893,
+  "brier": 0.1968,
+  "accuracy": 0.7791,
+  "precision": 0.5005,
+  "recall": 0.5337,
+  "f1": 0.5165,
+  "specificity": 0.8488,
+  "threshold": 0.57
+ },
+ "hist_gradient_boosting": {
+  "roc_auc": 0.7771,
+  "pr_auc": 0.5582,
+  "ks": 0.4303,
+  "brier": 0.1769,
+  "accuracy": 0.8067,
+  "precision": 0.5701,
+  "recall": 0.5106,
+  "f1": 0.5387,
+  "specificity": 0.8907,
+  "threshold": 0.62
+ },
+ "ebm": {
+  "roc_auc": 0.7827,
+  "pr_auc": 0.5562,
+  "ks": 0.4359,
+  "brier": 0.1341,
+  "accuracy": 0.8071,
+  "precision": 0.5685,
+  "recall": 0.5296,
+  "f1": 0.5484,
+  "specificity": 0.8859,
+  "threshold": 0.305
+ }
+}
+threshold 0.605 best_epoch 16

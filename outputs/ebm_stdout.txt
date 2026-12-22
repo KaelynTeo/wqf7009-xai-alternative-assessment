@@ -1,0 +1,118 @@
+{
+ "test_auc": 0.7827009512612995,
+ "n_terms": 92,
+ "n_interactions": 69,
+ "top_terms": [
+  [
+   "PAY_0",
+   0.38728823515025307
+  ],
+  [
+   "LIMIT_BAL",
+   0.15611174648408657
+  ],
+  [
+   "PAY_AMT2",
+   0.13380691704736755
+  ],
+  [
+   "PAY_AMT1",
+   0.12843407964040418
+  ],
+  [
+   "BILL_AMT1",
+   0.10787085171196638
+  ],
+  [
+   "PAY_AMT3",
+   0.09588699425110184
+  ],
+  [
+   "PAY_AMT4",
+   0.07287359232331235
+  ],
+  [
+   "PAY_2",
+   0.06821866962439457
+  ],
+  [
+   "BILL_AMT2",
+   0.06648677738832164
+  ],
+  [
+   "PAY_3",
+   0.06488624535467714
+  ]
+ ],
+ "interactions": [
+  "LIMIT_BAL & PAY_0",
+  "LIMIT_BAL & PAY_2",
+  "LIMIT_BAL & PAY_3",
+  "LIMIT_BAL & PAY_4",
+  "LIMIT_BAL & PAY_5",
+  "LIMIT_BAL & PAY_6",
+  "LIMIT_BAL & BILL_AMT1",
+  "LIMIT_BAL & BILL_AMT2",
+  "LIMIT_BAL & BILL_AMT3",
+  "LIMIT_BAL & BILL_AMT4",
+  "LIMIT_BAL & BILL_AMT5",
+  "LIMIT_BAL & BILL_AMT6",
+  "LIMIT_BAL & PAY_AMT1",
+  "LIMIT_BAL & PAY_AMT2",
+  "LIMIT_BAL & PAY_AMT3",
+  "LIMIT_BAL & PAY_AMT4",
+  "LIMIT_BAL & PAY_AMT5",
+  "LIMIT_BAL & PAY_AMT6",
+  "EDUCATION & PAY_3",
+  "AGE & PAY_2",
+  "AGE & PAY_3",
+  "AGE & PAY_4",
+  "AGE & PAY_6",
+  "AGE & BILL_AMT1",
+  "AGE & BILL_AMT2",
+  "AGE & BILL_AMT3",
+  "AGE & BILL_AMT4",
+  "AGE & PAY_AMT2",
+  "AGE & PAY_AMT3",
+  "PAY_0 & PAY_2",
+  "PAY_0 & PAY_3",
+  "PAY_0 & PAY_4",
+  "PAY_0 & PAY_5",
+  "PAY_0 & BILL_AMT1",
+  "PAY_0 & BILL_AMT2",
+  "PAY_0 & BILL_AMT3",
+  "PAY_0 & BILL_AMT4",
+  "PAY_0 & BILL_AMT5",
+  "PAY_0 & BILL_AMT6",
+  "PAY_0 & PAY_AMT1",
+  "PAY_0 & PAY_AMT2",
+  "PAY_0 & PAY_AMT3",
+  "PAY_0 & PAY_AMT4",
+  "PAY_0 & PAY_AMT5",
+  "PAY_2 & PAY_3",
+  "PAY_2 & PAY_4",
+  "PAY_2 & PAY_5",
+  "PAY_2 & BILL_AMT4",
+  "PAY_3 & PAY_4",
+  "PAY_3 & PAY_5",
+  "PAY_3 & BILL_AMT1",
+  "PAY_4 & BILL_AMT1",
+  "PAY_4 & PAY_AMT1",
+  "PAY_5 & BILL_AMT1",
+  "PAY_5 & BILL_AMT2",
+  "PAY_6 & BILL_AMT1",
+  "PAY_6 & BILL_AMT2",
+  "PAY_6 & BILL_AMT5",
+  "PAY_6 & BILL_AMT6",
+  "BILL_AMT1 & BILL_AMT2",
+  "BILL_AMT1 & BILL_AMT3",
+  "BILL_AMT1 & BILL_AMT4",
+  "BILL_AMT1 & BILL_AMT5",
+  "BILL_AMT1 & BILL_AMT6",
+  "BILL_AMT1 & PAY_AMT3",
+  "BILL_AMT4 & BILL_AMT6",
+  "BILL_AMT4 & PAY_AMT3",
+  "BILL_AMT5 & BILL_AMT6",
+  "BILL_AMT5 & PAY_AMT2"
+ ]
+}

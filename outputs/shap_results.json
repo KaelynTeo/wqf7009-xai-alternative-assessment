@@ -1,0 +1,296 @@
+{
+  "base_value_logit": -0.29597190022468567,
+  "n_explained": 1000,
+  "n_background": 200,
+  "additivity_max_abs_error": 1.325039193034172e-06,
+  "additivity_mean_abs_error": 1.2617050356311666e-07,
+  "global_importance": {
+    "PAY_0": 0.4050747167316731,
+    "LIMIT_BAL": 0.22225242517451987,
+    "PAY_AMT1": 0.1314682421127436,
+    "PAY_3": 0.10202791041860292,
+    "BILL_AMT1": 0.10121357779612299,
+    "PAY_AMT3": 0.09404524497778038,
+    "MARRIAGE": 0.08529986692124476,
+    "EDUCATION": 0.07082282274742306,
+    "BILL_AMT5": 0.07067939078377095,
+    "PAY_AMT2": 0.06783200318646959,
+    "BILL_AMT2": 0.060509178060763585,
+    "PAY_6": 0.05759301811237674,
+    "SEX": 0.05449873131346249,
+    "PAY_4": 0.05165691597919431,
+    "PAY_5": 0.050988300967988835,
+    "PAY_2": 0.047850513390883864,
+    "AGE": 0.04072083184003213,
+    "BILL_AMT6": 0.039428056458469654,
+    "PAY_AMT6": 0.03748558910955035,
+    "PAY_AMT4": 0.03608482597778766,
+    "PAY_AMT5": 0.030274750032167504,
+    "BILL_AMT3": 0.02322748701202727,
+    "BILL_AMT4": 0.01879345177088544
+  },
+  "mean_signed_shap": {
+    "LIMIT_BAL": -0.002768554854847025,
+    "SEX": -0.003563653377786977,
+    "EDUCATION": 0.02055792098428924,
+    "MARRIAGE": 0.00978876153469355,
+    "AGE": 0.005326366627622974,
+    "PAY_0": -0.008890312898671255,
+    "PAY_2": 0.0015752963605555124,
+    "PAY_3": 0.002375058152638303,
+    "PAY_4": -0.010243993645544833,
+    "PAY_5": 0.003939019793744592,
+    "PAY_6": -0.003522408147902752,
+    "BILL_AMT1": 0.0006360097621800378,
+    "BILL_AMT2": 0.0024234059108839572,
+    "BILL_AMT3": -0.002128735419752047,
+    "BILL_AMT4": -0.0030119750689773356,
+    "BILL_AMT5": 0.007119970983825624,
+    "BILL_AMT6": -0.0009387343334019534,
+    "PAY_AMT1": 0.003685182687586348,
+    "PAY_AMT2": 0.006383405435810346,
+    "PAY_AMT3": 0.0013235182361968328,
+    "PAY_AMT4": 0.0015300917354934428,
+    "PAY_AMT5": 0.0010259892200119793,
+    "PAY_AMT6": 0.0034779311036400033
+  },
+  "sensitive_share_of_total_abs_shap": 0.13229738300040067,
+  "pay_share_of_total_abs_shap": 0.37645062170815696,
+  "deletion": {
+    "n_flagged": 214,
+    "auc_shap": 0.3488299665243729,
+    "auc_random": 0.602494724418806,
+    "wilcoxon_p_shap_lt_random": 3.644479564688103e-37,
+    "median_features_to_flip": 2.0,
+    "share_flipped_within_3": 0.8364485981308412
+  },
+  "xaib": {
+    "deepshap": {
+      "parameter_randomization_check (higher=better)": 1.5732567652101226,
+      "small_noise_check (lower=better)": 0.013187287037426429,
+      "sparsity of |attribution| (higher=better)": 0.5786935222144818,
+      "covariate_regularity of |attribution| (lower=better)": 27.881255349785043,
+      "other_disagreement_vs_kernelshap (lower=better)": 0.13537922900095267
+    },
+    "random": {
+      "parameter_randomization_check (higher=better)": 1.0889562872800098,
+      "small_noise_check (lower=better)": 1.0181314649498623,
+      "sparsity of |attribution| (higher=better)": 0.398633099085658,
+      "covariate_regularity of |attribution| (lower=better)": 78.42788906488701,
+      "other_disagreement_vs_kernelshap (lower=better)": 1.7617262760844445
+    },
+    "constant": {
+      "parameter_randomization_check (higher=better)": 0.0,
+      "small_noise_check (lower=better)": 0.0,
+      "sparsity of |attribution| (higher=better)": 0.0,
+      "covariate_regularity of |attribution| (lower=better)": -0.00028853915242351146
+    }
+  },
+  "kernelshap_agreement": {
+    "n": 60,
+    "local_spearman_mean": 0.7370056557559489,
+    "global_spearman": 0.958498023715415
+  },
+  "randomisation": {
+    "global_spearman_trained_vs_random": 0.3379446640316206,
+    "local_spearman_mean": 0.24388833992094863
+  },
+  "cases": {
+    "A_high_risk_correct": {
+      "row": 178,
+      "test_row": 836,
+      "true": 1,
+      "prob": 0.995466947555542,
+      "text": "Predicted default probability 99.55% (threshold 60.5%) -> FLAG for review (predicted default). Main factors raising risk: Repayment status Sep = 8 month(s) late (+5.90); Repayment status May = 4 month(s) late (+0.47); Repayment status Apr = 3 month(s) late (+0.40). Factors lowering risk: Repayment status Aug = 7 month(s) late (-1.15); Amount paid Sep = NT$0 (-0.25).",
+      "top": [
+        [
+          "PAY_0",
+          8.0,
+          5.900532245635986
+        ],
+        [
+          "PAY_2",
+          7.0,
+          -1.1470812559127808
+        ],
+        [
+          "PAY_5",
+          4.0,
+          0.4721618890762329
+        ],
+        [
+          "PAY_6",
+          3.0,
+          0.39693447947502136
+        ],
+        [
+          "PAY_4",
+          5.0,
+          0.2867009937763214
+        ],
+        [
+          "PAY_AMT1",
+          0.0,
+          -0.24614089727401733
+        ],
+        [
+          "BILL_AMT1",
+          246915.0,
+          0.18960127234458923
+        ],
+        [
+          "PAY_AMT4",
+          0.0,
+          -0.17993764579296112
+        ]
+      ]
+    },
+    "B_missed_default": {
+      "row": 591,
+      "test_row": 2760,
+      "true": 1,
+      "prob": 0.2506532669067383,
+      "text": "Predicted default probability 25.07% (threshold 60.5%) -> APPROVE / no flag. Main factors raising risk: Education (1=grad, 2=univ, 3=high sch, 4=other) = university (+0.13); Bill amount Aug = NT$174,509 (+0.12); Bill amount Apr = NT$195,976 (+0.11). Factors lowering risk: Repayment status Sep = code 0 (undocumented; read as revolving) (-0.33); Credit limit (NT$) = NT$200,000 (-0.25).",
+      "top": [
+        [
+          "PAY_0",
+          0.0,
+          -0.33439186215400696
+        ],
+        [
+          "LIMIT_BAL",
+          200000.0,
+          -0.24507176876068115
+        ],
+        [
+          "PAY_AMT1",
+          7788.0,
+          -0.14715728163719177
+        ],
+        [
+          "EDUCATION",
+          2.0,
+          0.13231594767421484
+        ],
+        [
+          "PAY_AMT3",
+          6700.0,
+          -0.12164971977472305
+        ],
+        [
+          "BILL_AMT2",
+          174509.0,
+          0.11557894945144653
+        ],
+        [
+          "BILL_AMT6",
+          195976.0,
+          0.10944036394357681
+        ],
+        [
+          "SEX",
+          2.0,
+          -0.10471639037132263
+        ]
+      ]
+    },
+    "C_borderline": {
+      "row": 531,
+      "test_row": 2474,
+      "true": 0,
+      "prob": 0.6051903963088989,
+      "text": "Predicted default probability 60.52% (threshold 60.5%) -> FLAG for review (predicted default). Main factors raising risk: Amount paid Sep = NT$10 (+0.50); Repayment status Sep = 1 month(s) late (+0.30); Repayment status Aug = 2 month(s) late (+0.25). Factors lowering risk: Credit limit (NT$) = NT$200,000 (-0.27); Bill amount Aug = NT$4,803 (-0.13).",
+      "top": [
+        [
+          "PAY_AMT1",
+          10.0,
+          0.49554890394210815
+        ],
+        [
+          "PAY_0",
+          1.0,
+          0.30214810371398926
+        ],
+        [
+          "LIMIT_BAL",
+          200000.0,
+          -0.26833024621009827
+        ],
+        [
+          "PAY_2",
+          2.0,
+          0.25375425815582275
+        ],
+        [
+          "BILL_AMT2",
+          4803.0,
+          -0.12873375415802002
+        ],
+        [
+          "AGE",
+          54.0,
+          0.11623021215200424
+        ],
+        [
+          "PAY_AMT3",
+          12000.0,
+          -0.11297549307346344
+        ],
+        [
+          "SEX",
+          1.0,
+          0.0969950407743454
+        ]
+      ]
+    },
+    "D_low_risk_correct": {
+      "row": 804,
+      "test_row": 3590,
+      "true": 0,
+      "prob": 0.05975538492202759,
+      "text": "Predicted default probability 5.98% (threshold 60.5%) -> APPROVE / no flag. Main factors raising risk: Bill amount Apr = NT$21,715 (+0.03); Repayment status Apr = code 0 (undocumented; read as revolving) (+0.01). Factors lowering risk: Education (1=grad, 2=univ, 3=high sch, 4=other) = other (-0.86); Amount paid Sep = NT$37,465 (-0.32).",
+      "top": [
+        [
+          "EDUCATION",
+          4.0,
+          -0.8637454556301236
+        ],
+        [
+          "PAY_AMT1",
+          37465.0,
+          -0.3172405958175659
+        ],
+        [
+          "PAY_AMT2",
+          21321.0,
+          -0.19188204407691956
+        ],
+        [
+          "PAY_AMT6",
+          30966.0,
+          -0.17108884453773499
+        ],
+        [
+          "PAY_3",
+          -1.0,
+          -0.1703748106956482
+        ],
+        [
+          "LIMIT_BAL",
+          200000.0,
+          -0.1481940746307373
+        ],
+        [
+          "PAY_0",
+          -1.0,
+          -0.1355314403772354
+        ],
+        [
+          "MARRIAGE",
+          2.0,
+          -0.12438944116001949
+        ]
+      ]
+    }
+  }
+}

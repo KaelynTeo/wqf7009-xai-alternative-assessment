@@ -1,0 +1,89 @@
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:00<00:01,  2.58it/s] 50%|█████     | 2/4 [00:00<00:00,  2.34it/s] 75%|███████▌  | 3/4 [00:01<00:00,  2.49it/s]100%|██████████| 4/4 [00:01<00:00,  2.45it/s]100%|██████████| 4/4 [00:01<00:00,  2.45it/s]
+0it [00:00, ?it/s]1it [00:00,  2.76it/s]2it [00:00,  2.94it/s]3it [00:00,  3.05it/s]4it [00:01,  3.07it/s]4it [00:01,  3.02it/s]
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:00<00:00,  6.15it/s] 50%|█████     | 2/4 [00:00<00:00,  6.09it/s] 75%|███████▌  | 3/4 [00:00<00:00,  6.08it/s]100%|██████████| 4/4 [00:00<00:00,  6.07it/s]100%|██████████| 4/4 [00:00<00:00,  6.08it/s]
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:00<00:00,  6.43it/s] 50%|█████     | 2/4 [00:00<00:00,  5.44it/s] 75%|███████▌  | 3/4 [00:00<00:00,  5.34it/s]100%|██████████| 4/4 [00:00<00:00,  5.64it/s]100%|██████████| 4/4 [00:00<00:00,  5.61it/s]
+  0%|          | 0/4 [00:00<?, ?it/s]100%|██████████| 4/4 [00:00<00:00, 4695.55it/s]
+0it [00:00, ?it/s]4it [00:00, 4695.55it/s]
+  0%|          | 0/4 [00:00<?, ?it/s]100%|██████████| 4/4 [00:00<00:00, 142.16it/s]
+  0%|          | 0/4 [00:00<?, ?it/s]100%|██████████| 4/4 [00:00<00:00, 12836.43it/s]
+  0%|          | 0/4 [00:00<?, ?it/s]100%|██████████| 4/4 [00:00<00:00, 5795.24it/s]
+0it [00:00, ?it/s]4it [00:00, 5410.26it/s]
+  0%|          | 0/4 [00:00<?, ?it/s]100%|██████████| 4/4 [00:00<00:00, 143.03it/s]
+  0%|          | 0/4 [00:00<?, ?it/s]100%|██████████| 4/4 [00:00<00:00, 11459.85it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00,  1.70it/s]100%|██████████| 1/1 [00:00<00:00,  1.70it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00,  2.71it/s]100%|██████████| 1/1 [00:00<00:00,  2.71it/s]
+{
+ "base_value_logit": -0.29597190022468567,
+ "n_explained": 1000,
+ "n_background": 200,
+ "additivity_max_abs_error": 1.325039193034172e-06,
+ "additivity_mean_abs_error": 1.2617050356311666e-07,
+ "sensitive_share_of_total_abs_shap": 0.13229738300040067,
+ "pay_share_of_total_abs_shap": 0.37645062170815696,
+ "deletion": {
+  "n_flagged": 214,
+  "auc_shap": 0.3488299665243729,
+  "auc_random": 0.602494724418806,
+  "wilcoxon_p_shap_lt_random": 3.644479564688103e-37,
+  "median_features_to_flip": 2.0,
+  "share_flipped_within_3": 0.8364485981308412
+ },
+ "xaib": {
+  "deepshap": {
+   "parameter_randomization_check (higher=better)": 1.5732567652101226,
+   "small_noise_check (lower=better)": 0.013187287037426429,
+   "sparsity of |attribution| (higher=better)": 0.5786935222144818,
+   "covariate_regularity of |attribution| (lower=better)": 27.881255349785043,
+   "other_disagreement_vs_kernelshap (lower=better)": 0.13537922900095267
+  },
+  "random": {
+   "parameter_randomization_check (higher=better)": 1.0889562872800098,
+   "small_noise_check (lower=better)": 1.0181314649498623,
+   "sparsity of |attribution| (higher=better)": 0.398633099085658,
+   "covariate_regularity of |attribution| (lower=better)": 78.42788906488701,
+   "other_disagreement_vs_kernelshap (lower=better)": 1.7617262760844445
+  },
+  "constant": {
+   "parameter_randomization_check (higher=better)": 0.0,
+   "small_noise_check (lower=better)": 0.0,
+   "sparsity of |attribution| (higher=better)": 0.0,
+   "covariate_regularity of |attribution| (lower=better)": -0.00028853915242351146
+  }
+ },
+ "kernelshap_agreement": {
+  "n": 60,
+  "local_spearman_mean": 0.7370056557559489,
+  "global_spearman": 0.958498023715415
+ },
+ "randomisation": {
+  "global_spearman_trained_vs_random": 0.3379446640316206,
+  "local_spearman_mean": 0.24388833992094863
+ }
+}
+PAY_0        0.4051
+LIMIT_BAL    0.2223
+PAY_AMT1     0.1315
+PAY_3        0.1020
+BILL_AMT1    0.1012
+PAY_AMT3     0.0940
+MARRIAGE     0.0853
+EDUCATION    0.0708
+BILL_AMT5    0.0707
+PAY_AMT2     0.0678
+BILL_AMT2    0.0605
+PAY_6        0.0576
+SEX          0.0545
+PAY_4        0.0517
+PAY_5        0.0510
+PAY_2        0.0479
+AGE          0.0407
+BILL_AMT6    0.0394
+PAY_AMT6     0.0375
+PAY_AMT4     0.0361
+PAY_AMT5     0.0303
+BILL_AMT3    0.0232
+BILL_AMT4    0.0188
+A_high_risk_correct Predicted default probability 99.55% (threshold 60.5%) -> FLAG for review (predicted default). Main factors raising risk: Repayment status Sep = 8 month(s) late (+5.90); Repayment status May = 4 month(s) late (+0.47); Repayment status Apr = 3 month(s) late (+0.40). Factors lowering risk: Repayment status Aug = 7 month(s) late (-1.15); Amount paid Sep = NT$0 (-0.25).
+B_missed_default Predicted default probability 25.07% (threshold 60.5%) -> APPROVE / no flag. Main factors raising risk: Education (1=grad, 2=univ, 3=high sch, 4=other) = university (+0.13); Bill amount Aug = NT$174,509 (+0.12); Bill amount Apr = NT$195,976 (+0.11). Factors lowering risk: Repayment status Sep = code 0 (undocumented; read as revolving) (-0.33); Credit limit (NT$) = NT$200,000 (-0.25).
+C_borderline Predicted default probability 60.52% (threshold 60.5%) -> FLAG for review (predicted default). Main factors raising risk: Amount paid Sep = NT$10 (+0.50); Repayment status Sep = 1 month(s) late (+0.30); Repayment status Aug = 2 month(s) late (+0.25). Factors lowering risk: Credit limit (NT$) = NT$200,000 (-0.27); Bill amount Aug = NT$4,803 (-0.13).
+D_low_risk_correct Predicted default probability 5.98% (threshold 60.5%) -> APPROVE / no flag. Main factors raising risk: Bill amount Apr = NT$21,715 (+0.03); Repayment status Apr = code 0 (undocumented; read as revolving) (+0.01). Factors lowering risk: Education (1=grad, 2=univ, 3=high sch, 4=other) = other (-0.86); Amount paid Sep = NT$37,465 (-0.32).

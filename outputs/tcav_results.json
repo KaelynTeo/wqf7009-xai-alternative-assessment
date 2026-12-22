@@ -1,0 +1,59 @@
+{
+  "Chronic delinquency (late in all of Apr\u2013Aug)": {
+    "n_concept_pool": 961,
+    "tcav_mean": 1.0,
+    "tcav_sd": 0.0,
+    "cav_accuracy_train": 0.9850999999999998,
+    "cav_accuracy_heldout": 0.9804,
+    "p_vs_random": 0.00019885085447242672,
+    "p_holm": 0.0009942542723621337
+  },
+  "High credit utilisation (bill \u2265 90% of limit)": {
+    "n_concept_pool": 4260,
+    "tcav_mean": 0.5033668341708543,
+    "tcav_sd": 0.01815253167472415,
+    "cav_accuracy_train": 0.8079000000000001,
+    "cav_accuracy_heldout": 0.7736,
+    "p_vs_random": 0.5640926235201787,
+    "p_holm": 1.0
+  },
+  "Low repayment effort (paid < 3% of last bill)": {
+    "n_concept_pool": 1778,
+    "tcav_mean": 1.0,
+    "tcav_sd": 0.0,
+    "cav_accuracy_train": 0.9201,
+    "cav_accuracy_heldout": 0.9076000000000001,
+    "p_vs_random": 0.00019885085447242672,
+    "p_holm": 0.0009942542723621337
+  },
+  "Female client (demographic, bias check)": {
+    "n_concept_pool": 12714,
+    "tcav_mean": 0.17115577889447237,
+    "tcav_sd": 0.23094049402390554,
+    "cav_accuracy_train": 0.7928999999999999,
+    "cav_accuracy_heldout": 0.7426999999999999,
+    "p_vs_random": 0.0013196191080869632,
+    "p_holm": 0.0039588573242608895
+  },
+  "Graduate-school education (demographic)": {
+    "n_concept_pool": 7403,
+    "tcav_mean": 0.5635175879396985,
+    "tcav_sd": 0.0457789772131042,
+    "cav_accuracy_train": 0.8600999999999999,
+    "cav_accuracy_heldout": 0.8292999999999999,
+    "p_vs_random": 0.9688180289448307,
+    "p_holm": 1.0
+  },
+  "_random": {
+    "tcav_mean": 0.5596984924623116,
+    "tcav_sd": 0.41791343614449417
+  },
+  "_setup": {
+    "layer": 2,
+    "n_defaulters_test": 995,
+    "n_per_set": 250,
+    "runs": 20,
+    "test": "two-sided Welch t-test, concept TCAV scores vs random-vs-random CAV scores",
+    "correction": "Holm over 5 concept hypotheses"
+  }
+}

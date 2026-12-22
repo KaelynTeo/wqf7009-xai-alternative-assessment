@@ -1,0 +1,61 @@
+{
+  "method": "DiCE random",
+  "n_queries": 40,
+  "seconds": 165.8900113105774,
+  "found_rate": 0.625,
+  "cfs_total": 75,
+  "validity_at_threshold": 1.0,
+  "validity_with_margin": 0.9866666666666666,
+  "target_p_default_max": 0.5549999999999999,
+  "mean_features_changed": 2.186666666666667,
+  "mean_proximity_mad_l1": 31.11131329042601,
+  "mean_diversity_mad_l1": 25.445497971142085,
+  "immutable_violations": 0,
+  "plausibility_nn_ratio_median": 2.3038372127234865,
+  "change_frequency": {
+    "PAY_0": 0.6666666666666666,
+    "PAY_AMT1": 0.5466666666666666,
+    "PAY_AMT2": 0.52,
+    "PAY_AMT3": 0.38666666666666666,
+    "BILL_AMT1": 0.06666666666666667
+  },
+  "median_change_when_changed": {
+    "PAY_0": -2.0,
+    "PAY_AMT1": 44384.0,
+    "PAY_AMT2": 49829.0,
+    "PAY_AMT3": 51968.0,
+    "BILL_AMT1": -13470.0
+  },
+  "case_rows": [
+    531,
+    178
+  ],
+  "threshold": 0.605,
+  "actionable": [
+    "PAY_0",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "BILL_AMT1"
+  ],
+  "no_recourse_rows": [
+    178,
+    57,
+    943,
+    504,
+    80,
+    800,
+    115,
+    979,
+    731,
+    482,
+    267,
+    429,
+    966,
+    808,
+    740
+  ],
+  "feasible_rate_best_case": 0.7,
+  "not_found_but_feasible": 4,
+  "median_p0": 0.8280961513519287
+}
