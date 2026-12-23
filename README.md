@@ -45,7 +45,7 @@ xai-benchmark 0.3.0 needs cascade-ml 0.13.1 (newer cascade-ml versions break its
 | metrics.json, mlp.pt, preprocessor.json | Tables 2.1, 2.6-2.8 (trained model and scaler) |
 | extra_results.json | Tables 2.5-2.6 (train/validation/test, sensitivity check), Table 3.6 (comprehensiveness, sufficiency, SHAP-DiCE agreement) |
 | shap_results.json, shap_values_test1000.npy | Figures 3.1-3.4, 3.6; Tables 3.4, 3.6 |
-| dice_genetic_*.csv/json, dice_random_*.csv/json | Tables 3.5, 3.7, B.3; Figure 3.5 |
+| dice_genetic_*.csv/json, dice_random_*.csv/json | Tables 3.5, 3.7; Figure 3.5 |
 | tcav_results.json, ebm_results.json, monotonicity_results.json | Figure 4.1, Tables 4.1, B.2; Figure 4.2; Section 3.5 |
 | figures/*.png | All figures in the report |
 | *_stdout.txt | Console logs of each run |
