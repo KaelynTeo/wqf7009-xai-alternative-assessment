@@ -162,7 +162,7 @@ plt.savefig(os.path.join(FIG, "shap_comprehensiveness_sufficiency.png"), dpi=200
 plt.close()
 
 # ---------------------------------------------------------------- 4. SHAP-DiCE agreement
-ACT = ["PAY_0", "PAY_AMT1", "PAY_AMT2", "PAY_AMT3", "BILL_AMT1"]
+ACT = ["PAY_0", "PAY_AMT1", "BILL_AMT1"]   # current-cycle actionable features (see explain_dice.py)
 agree = {}
 for meth in ("genetic", "random"):
     # DiCE "row" indexes the 1,000 SHAP-explained test clients, so their saved DeepSHAP values are reused
@@ -186,6 +186,19 @@ for meth in ("genetic", "random"):
                    "chance_level_if_changes_random": float(np.mean(expect)),
                    "share_changed_features_with_positive_shap": float(np.mean(pos_share))}
 res["agreement"] = agree
+
+# ---------------------------------------------------------------- 5. recourse coverage across both searches
+MARGIN_T = thr - 0.05
+qm = {m: pd.read_csv(os.path.join(OUT, f"dice_{m}_query_metrics.csv")).set_index("row") for m in ("genetic", "random")}
+rows_q = qm["genetic"].index
+g_found = qm["genetic"]["n_cf"] > 0
+r_found = qm["random"].reindex(rows_q)["n_cf"] > 0
+best_ok = qm["genetic"]["p_best_case"] <= MARGIN_T
+any_ok = g_found | r_found | best_ok
+res["coverage"] = {"n_clients": int(len(rows_q)), "genetic_found": int(g_found.sum()), "random_found": int(r_found.sum()),
+                   "best_case_reaches_target": int(best_ok.sum()), "best_case_misses_target": int((~best_ok).sum()),
+                   "found_by_search_but_best_case_misses": int(((g_found | r_found) & ~best_ok).sum()),
+                   "no_result_any_method": int((~any_ok).sum()), "no_result_any_method_share": float((~any_ok).mean())}
 
 with open(os.path.join(OUT, "extra_results.json"), "w") as f:
     json.dump(res, f, indent=2, default=float)

@@ -81,18 +81,26 @@ cols = ["Option", "Sep status", "Amount paid Sep", "Sep bill", "New risk", "Main
 xs = [3, 13.5, 29, 50, 66, 74]
 for x, c in zip(xs, cols):
     ax.text(x, 22.3, c, fontsize=8, weight="bold", color=NAVY)
-stat = {1.0: "1 month late", 0.0: "code 0 (revolving)", -1.0: "paid duly"}
-for i, idx in enumerate(["CF 1", "CF 2", "CF 3"]):
+stat = {1.0: "1 month late", 0.0: "code 0 (undocumented)", -1.0: "paid duly", -2.0: "code -2 (undocumented)"}
+for i, idx in enumerate([c for c in cf.index if c.startswith("CF")][:3]):
     r = cf.loc[idx]; y = 18.6 - i * 4.4
     ax.add_patch(FancyBboxPatch((2.5, y - 1.7), 84, 3.4, boxstyle="round,pad=0,rounding_size=0.6", fc="#F8FAFC" if i % 2 == 0 else "white", ec="none"))
     vals = [f"Option {i + 1}",
             stat.get(r["PAY_0"], r["PAY_0"]) + (" *" if r["PAY_0"] != orig["PAY_0"] else ""),
             f"NT${orig['PAY_AMT1']:,.0f} → NT${r['PAY_AMT1']:,.0f} *" if r["PAY_AMT1"] != orig["PAY_AMT1"] else "unchanged",
             f"NT${orig['BILL_AMT1']:,.0f} → NT${r['BILL_AMT1']:,.0f} *" if r["BILL_AMT1"] != orig["BILL_AMT1"] else "unchanged",
-            f"{r['p(default)']:.0%}", "pay more now" if r["PAY_0"] == orig["PAY_0"] else "bring account current"]
+            f"{r['p(default)']:.0%}", ("pay more / lower balance" if r["PAY_0"] == orig["PAY_0"] else ("pay Sep on time" if r["PAY_0"] == -1 else "status code change*"))]
     for x, v in zip(xs, vals):
         ax.text(x, y, v, fontsize=8, va="center", color=GREEN if x == 68 else "black")
-ax.text(3, 5.6, "* changed value. Options describe the model, not a promise of approval; shown to the customer only after analyst sign-off.", fontsize=6.8, color=GREY)
+qg = pd.read_csv(os.path.join(OUT, "dice_genetic_query_metrics.csv")).set_index("row")
+qr = pd.read_csv(os.path.join(OUT, "dice_random_query_metrics.csv")).set_index("row")
+ncf = [c for c in cf.index if c.startswith("CF")]
+yb = 18.6 - len(ncf) * 4.4
+ax.text(3, yb, "Search coverage for this client", fontsize=8, weight="bold", color=NAVY, va="center")
+ax.text(3, yb - 3.0, f"Genetic search: {int(qg.loc[C['row'], 'n_cf'])} distinct option(s)   ·   Random search: {int(qr.loc[C['row'], 'n_cf'])} within 90 s   ·   "
+        f"Best-case setting (all three fields at their most favourable values): risk {qg.loc[C['row'], 'p_best_case']:.0%}", fontsize=7.8, va="center")
+ax.text(3, yb - 6.0, "Before offering an option, the analyst confirms the client can still act on it in this billing cycle.", fontsize=7.8, va="center", color=AMBER)
+ax.text(3, 5.6, "* changed value. Current-cycle fields only (Sep payment, Sep balance, Sep status). Options describe the model, not a promise; analyst validates first.", fontsize=6.8, color=GREY)
 
 # governance panel
 card(90, 30, 38.5, 37.5, "Trust & governance checks")
@@ -102,7 +110,7 @@ items = [("Explanation complete", f"additivity error {S['additivity_max_abs_erro
          ("SHAP–DiCE agree", f"top driver changed in {X['agreement']['genetic']['top_actionable_shap_feature_changed']:.0%} of options", GREEN),
          ("Group monitor (FPR)", f"men {M['fairness']['SEX']['male']['fpr']:.1%} vs women {M['fairness']['SEX']['female']['fpr']:.1%}", AMBER),
          ("Known model issue", "Aug-delay effect non-monotonic", AMBER),
-         ("Data note", "Option 2 uses status code 0 (undocumented)", AMBER)]
+         ("Data note", "Status codes 0 / -2 undocumented by UCI", AMBER)]
 for i, (a, b, c) in enumerate(items):
     y = 61.8 - i * 5.0
     ax.add_patch(plt.Circle((92.2, y), 0.8, color=c))
@@ -112,7 +120,7 @@ for i, (a, b, c) in enumerate(items):
 # actions
 card(90, 4, 38.5, 24, "Analyst decision (human oversight)")
 for i, (t, c) in enumerate([("Approve (no action)", GREEN), ("Override flag with reason", BLUE), ("Escalate to senior credit", AMBER),
-                            ("Send recourse letter", NAVY)]):
+                            ("Send options letter (validated)", NAVY)]):
     y = 21.2 - i * 3.9
     ax.add_patch(FancyBboxPatch((92, y - 1.35), 34.5, 2.7, boxstyle="round,pad=0,rounding_size=0.8", fc="white", ec=c, lw=1.3))
     ax.text(109.25, y, t, fontsize=8.5, color=c, ha="center", va="center", weight="bold")

@@ -28,7 +28,10 @@ clf = ProbaWrapper(pre, model)
 
 MARGIN = 0.05  # counterfactual must land at least 5 points below the decision threshold
 STOP = float(1 - thr + MARGIN)  # DiCE: required probability of the desired class (no default)
-ACTIONABLE = ["PAY_0", "PAY_AMT1", "PAY_AMT2", "PAY_AMT3", "BILL_AMT1"]
+# Decision-time assumption: the client is scored during the September billing cycle, before the payment is due.
+# Only current-cycle fields can still change: whether September ends delinquent (PAY_0), the September payment
+# (PAY_AMT1) and the September balance (BILL_AMT1). August and earlier payments/statuses are recorded history.
+ACTIONABLE = ["PAY_0", "PAY_AMT1", "BILL_AMT1"]
 IMMUTABLE = [f for f in FEATURES if f not in ACTIONABLE]
 P99 = tr[FEATURES].quantile(0.99)
 MAD = (tr[FEATURES] - tr[FEATURES].median()).abs().median().replace(0, 1.0)
@@ -52,9 +55,8 @@ def ranges(x):
     r, vary = {}, []
     if x["PAY_0"] > -1:
         r["PAY_0"] = [-1, float(x["PAY_0"])]; vary.append("PAY_0")
-    for f in ["PAY_AMT1", "PAY_AMT2", "PAY_AMT3"]:
-        hi = float(max(P99[f], x[f] + 1))
-        r[f] = [float(x[f]), hi]; vary.append(f)
+    hi = float(max(P99["PAY_AMT1"], x["PAY_AMT1"] + 1))
+    r["PAY_AMT1"] = [float(x["PAY_AMT1"]), hi]; vary.append("PAY_AMT1")
     if x["BILL_AMT1"] > 0:
         r["BILL_AMT1"] = [0.0, float(x["BILL_AMT1"])]; vary.append("BILL_AMT1")
     return r, vary
@@ -70,20 +72,23 @@ Ztr0 = pre.transform(tr[tr[TARGET] == 0][FEATURES])
 nn = NearestNeighbors(n_neighbors=2).fit(Ztr0)
 ref = np.median(nn.kneighbors(Ztr0[:2000])[0][:, 1])
 
+HAS_ALARM = hasattr(signal, "SIGALRM")
 results, all_cfs, t0 = [], [], time.time()
 for k_q, qi in enumerate(q_idx):
     tq = time.time()
     x = rows.loc[[qi], FEATURES].astype(float)
     pr, vary = ranges(x.iloc[0])
-    signal.signal(signal.SIGALRM, lambda *a: (_ for _ in ()).throw(TimeoutError()))
-    signal.alarm(90)  # per-query time budget
+    if HAS_ALARM:  # per-query time budget (Unix only; on native Windows queries run without a cap)
+        signal.signal(signal.SIGALRM, lambda *a: (_ for _ in ()).throw(TimeoutError()))
+        signal.alarm(90)
     try:
         cf = exp.generate_counterfactuals(x, total_CFs=3, desired_class=0, features_to_vary=vary,
                                           permitted_range=pr, stopping_threshold=STOP, verbose=False)
         cfs = cf.cf_examples_list[0].final_cfs_df
     except (Exception, TimeoutError):  # DiCE raises if nothing found; or time budget exceeded
         cfs = None
-    signal.alarm(0)
+    if HAS_ALARM:
+        signal.alarm(0)
     p0 = clf.predict_proba(x)[0, 1]
     best = x.copy()  # most favourable values of every actionable feature within its permitted range
     for f, (lo, hi) in pr.items():

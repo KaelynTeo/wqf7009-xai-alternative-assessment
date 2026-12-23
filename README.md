@@ -15,7 +15,7 @@ python -m pip install -r requirements.txt
 # (if the file is missing, common.py downloads the data with ucimlrepo)
 python train_model.py            # Task 2: model, metrics, fairness, Figure 2.1            (~10 s)
 python explain_shap.py           # Task 3: DeepSHAP, deletion test, XAIB metrics            (~30 s)
-DICE_METHOD=genetic python explain_dice.py   # Task 3: counterfactuals                      (~11 min)
+DICE_METHOD=genetic python explain_dice.py   # Task 3: counterfactuals                      (~30 min)
 DICE_METHOD=random  python explain_dice.py   # sensitivity check                            (~3 min)
 python tcav_demo.py              # Task 4.1: adapted TCAV (Welch t-test vs random CAVs, Holm-corrected)
 python ebm_example.py            # Task 4.2: interpretable complex model (EBM)
@@ -26,7 +26,13 @@ python make_dashboard.py         # Figure 1.2 (analyst dashboard mock-up)
 python make_report_figures.py    # Figures 2.2 and 2.3
 ```
 
-Windows PowerShell: `$env:DICE_METHOD="genetic"; python explain_dice.py`.
+Tested on Linux; macOS works the same way. On Windows, use WSL (Windows Subsystem for Linux) to reproduce the
+results exactly: `explain_dice.py` caps each DiCE query at 90 s with the Unix-only `signal.SIGALRM` timer. On native
+Windows the script still runs (`$env:DICE_METHOD="genetic"; python explain_dice.py` in PowerShell) but without the
+time cap, so slow queries can run longer and the found counterfactuals may differ.
+
+DiCE decision-time assumption: clients are scored during the September billing cycle, so only PAY_0, PAY_AMT1 and
+BILL_AMT1 may change; all earlier months are recorded history and immutable.
 
 Expected file check: `default of credit card clients.xls` MD5 = 25a64500f543274fd6c9db905bfeb968, 30,000 rows.
 Seed 42 everywhere; small numeric differences across machines or library versions are possible.
