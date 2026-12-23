@@ -191,8 +191,11 @@ res["agreement"] = agree
 MARGIN_T = thr - 0.05
 qm = {m: pd.read_csv(os.path.join(OUT, f"dice_{m}_query_metrics.csv")).set_index("row") for m in ("genetic", "random")}
 rows_q = qm["genetic"].index
-g_found = qm["genetic"]["n_cf"] > 0
-r_found = qm["random"].reindex(rows_q)["n_cf"] > 0
+# strict-margin coverage: a client counts only if at least one counterfactual has p(default) <= threshold - 0.05
+strict = {m: set(pd.read_csv(os.path.join(OUT, f"dice_{m}_all_counterfactuals.csv")).query("p_cf <= @MARGIN_T")["row"])
+          for m in ("genetic", "random")}
+g_found = pd.Series(rows_q.isin(list(strict["genetic"])), index=rows_q)
+r_found = pd.Series(rows_q.isin(list(strict["random"])), index=rows_q)
 best_ok = qm["genetic"]["p_best_case"] <= MARGIN_T
 any_ok = g_found | r_found | best_ok
 res["coverage"] = {"n_clients": int(len(rows_q)), "genetic_found": int(g_found.sum()), "random_found": int(r_found.sum()),
